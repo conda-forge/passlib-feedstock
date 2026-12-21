@@ -1,58 +1,58 @@
-{% set name = "passlib" %}
-{% set version = "1.7.4" %}
-{% set bundle = "tar.gz" %}
-{% set hash = "defd50f72b65c5402ab2c573830a6978e5f202ad0d984793c8dde2c4152ebe04" %}
-{% set build = 2 %}
+schema_version: 1
+
+context:
+  version: "1.7.4"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: passlib
+  version: ${{ version }}
 
 source:
-  fn: {{ name }}-{{ version }}.{{ bundle }}
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.{{ bundle }}
-  sha256: {{ hash }}
+  url: https://files.pythonhosted.org/packages/source/p/passlib/passlib-${{ version }}.tar.gz
+  sha256: defd50f72b65c5402ab2c573830a6978e5f202ad0d984793c8dde2c4152ebe04
 
 build:
+  number: 3
   noarch: python
-  number: {{ build }}
-  script: {{ PYTHON }} setup.py install --single-version-externally-managed --record=record.txt
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - setuptools
-
+    - pip
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - argon2-cffi >=19.2.0
     - bcrypt >=3.1.0
     - cryptography
 
-test:
-  requires:
-    - python {{ python_min }}
-  imports:
-    - passlib
-    - passlib._setup
-    - passlib.crypto
-    - passlib.crypto._blowfish
-    - passlib.crypto.scrypt
-    - passlib.ext
-    - passlib.ext.django
-    - passlib.handlers
-    - passlib.tests
-    - passlib.utils
-    - passlib.utils.compat
+tests:
+  - python:
+      imports:
+        - passlib
+        - passlib._setup
+        - passlib.crypto
+        - passlib.crypto._blowfish
+        - passlib.crypto.scrypt
+        - passlib.ext
+        - passlib.ext.django
+        - passlib.handlers
+        - passlib.tests
+        - passlib.utils
+        - passlib.utils.compat
+      pip_check: true
+      python_version:
+        - ${{ python_min }}
+        - '*'
 
 about:
-  home: https://bitbucket.org/ecollins/passlib
-  license_file: LICENSE
+  homepage: https://bitbucket.org/ecollins/passlib
   license: BSD-3-Clause
-  license_family: BSD
+  license_file: LICENSE
   summary: comprehensive password hashing framework supporting over 30 schemes
-  dev_url: https://bitbucket.org/ecollins/passlib/src
-  doc_url: https://bitbucket.org/ecollins/passlib/wiki/Home
+  repository: https://bitbucket.org/ecollins/passlib/src
+  documentation: https://bitbucket.org/ecollins/passlib/wiki/Home
 
 extra:
   recipe-maintainers:
