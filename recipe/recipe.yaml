@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.7.4"
+  version: "1.9.6"
 
 package:
   name: passlib
@@ -9,50 +9,58 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/passlib/passlib-${{ version }}.tar.gz
-  sha256: defd50f72b65c5402ab2c573830a6978e5f202ad0d984793c8dde2c4152ebe04
+  sha256: f9d440ac69d82781df69bc231b1f48b09f8578766c3baed45d2eb734ae320b46
 
 build:
-  number: 3
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
     - python ${{ python_min }}.*
-    - setuptools
+    - hatchling
     - pip
   run:
     - python >=${{ python_min }}
-    - argon2-cffi >=19.2.0
+    - argon2-cffi >=18.2.0
     - bcrypt >=3.1.0
-    - cryptography
+    - cryptography >=43.0.1
 
 tests:
   - python:
       imports:
         - passlib
-        - passlib._setup
         - passlib.crypto
         - passlib.crypto._blowfish
         - passlib.crypto.scrypt
         - passlib.ext
         - passlib.ext.django
         - passlib.handlers
-        - passlib.tests
         - passlib.utils
         - passlib.utils.compat
       pip_check: true
       python_version:
         - ${{ python_min }}
         - '*'
+  - requirements:
+      run:
+        - pytest
+        - django <5.0.0
+    files:
+      source:
+        - tests/
+        - pyproject.toml
+    script:
+      - python -m pytest -vv tests
 
 about:
-  homepage: https://bitbucket.org/ecollins/passlib
+  homepage: https://github.com/notypecheck/passlib
   license: BSD-3-Clause
   license_file: LICENSE
-  summary: comprehensive password hashing framework supporting over 30 schemes
-  repository: https://bitbucket.org/ecollins/passlib/src
-  documentation: https://bitbucket.org/ecollins/passlib/wiki/Home
+  summary: Comprehensive password hashing framework supporting over 30 schemes
+  repository: https://github.com/notypecheck/passlib
+  documentation: https://notypecheck.github.io/passlib/
 
 extra:
   recipe-maintainers:
